@@ -123,14 +123,7 @@ export async function handleIncomingMessage(from: string, msgBody: string, phone
     }
   }
 
-  // Save state for this user's phone number
-  userSessions.set(from, session);
-  
-  // MOCK: Sending message back via Meta API
-  console.log(`\n================================`);
-  console.log(`[WhatsApp API Outbound] Sending to ${from}:\n${replyMsg}`);
-  console.log(`================================\n`);
-}
+
 
   // Save state for this user's phone number
   userSessions.set(from, session);
