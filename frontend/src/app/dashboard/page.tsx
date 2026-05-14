@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   Home, Calendar, Users, Stethoscope, FileText, MessageSquare, 
   BarChart2, Settings, LogOut, Search, Bell, Plus, Filter,
@@ -47,6 +48,26 @@ const reportsList = [
 export default function StaffDashboard() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [activeChat, setActiveChat] = useState(chatInbox[0].id);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    const auth = localStorage.getItem('clinic_auth');
+    if (auth === 'true') {
+      setIsAuthenticated(true);
+    } else {
+      router.push('/login');
+    }
+  }, [router]);
+
+  if (!isAuthenticated) {
+    return <div className="min-h-screen bg-[#F9FAFB] flex items-center justify-center">
+      <div className="animate-pulse flex flex-col items-center">
+        <Stethoscope className="w-12 h-12 text-[#FF2D55] mb-4 opacity-50" />
+        <p className="text-gray-400 font-medium">Verifying access...</p>
+      </div>
+    </div>;
+  }
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: Home },
@@ -548,7 +569,13 @@ export default function StaffDashboard() {
         </div>
         
         <div className="p-4 border-t border-gray-800">
-          <button className="flex items-center px-3 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-xl w-full transition-colors font-medium">
+          <button 
+            onClick={() => {
+              localStorage.removeItem('clinic_auth');
+              router.push('/login');
+            }}
+            className="flex items-center px-3 py-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-xl w-full transition-colors font-medium"
+          >
             <LogOut className="w-5 h-5 mr-3" /> Logout
           </button>
         </div>

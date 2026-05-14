@@ -33,7 +33,7 @@ export default function Home() {
               <a href="#doctors" className="text-sm font-medium text-[#6B7280] hover:text-[#FF2D55] transition-colors">Doctors</a>
               <a href="#contact" className="text-sm font-medium text-[#6B7280] hover:text-[#FF2D55] transition-colors">Contact</a>
               <Link 
-                href="/dashboard" 
+                href="/login" 
                 className="text-sm font-medium text-[#FF2D55] hover:text-[#E11D48] border border-[#FFCCD5] bg-white px-5 py-2.5 rounded-lg transition-colors"
               >
                 Staff Sign In
