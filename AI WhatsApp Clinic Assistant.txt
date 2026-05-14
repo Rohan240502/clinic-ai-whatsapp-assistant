@@ -1,0 +1,821 @@
+# AI WhatsApp Clinic Assistant MVP - Complete Detailed Workflow
+
+## Patient Entry Point Module (Build First)
+
+### Goal
+
+Create the first patient acquisition and entry layer that pushes users from discovery channels into WhatsApp.
+
+This module is the top-of-funnel system.
+
+Patients discover clinic → click CTA → open WhatsApp → enter your automation flow.
+
+---
+
+## Entry Channels
+
+### 1. Clinic Website
+
+Clinic has its own website or landing page.
+
+Page sections:
+
+* Clinic name
+* Doctor profiles
+* Services
+* Fees
+* Timings
+* Address/map
+* Reviews/testimonials
+
+Primary CTA button:
+**Chat on WhatsApp**
+
+Flow:
+Website visitor
+→ clicks WhatsApp CTA
+→ opens WhatsApp with prefilled message
+
+Prefilled message example:
+"Hi, I want to book an appointment"
+
+URL format:
+wa.me/<number>?text=<message>
+
+---
+
+### 2. Google Business Listing
+
+Clinic Google Business profile includes:
+
+* Website link
+* Phone
+* Address
+* WhatsApp booking link
+
+Flow:
+Google search
+→ clinic listing
+→ click WhatsApp booking
+→ open WhatsApp
+
+User intent:
+High intent booking traffic.
+
+---
+
+### 3. QR Code in Clinic
+
+Used for walk-in or returning patients.
+
+Poster/standee at reception:
+
+* Book appointment
+* Upload reports
+* Follow-up booking
+
+QR code points to WhatsApp deep link.
+
+Flow:
+Patient scans QR
+→ WhatsApp opens
+→ bot starts
+
+Use cases:
+
+* follow-ups
+* repeat consultations
+* report uploads
+
+---
+
+### 4. Instagram / Facebook Ads
+
+Paid ads for clinic lead generation.
+
+Ad examples:
+
+* Acne treatment
+* Skin consultation
+* Hair fall treatment
+
+CTA:
+Book on WhatsApp
+
+Flow:
+Ad click
+→ WhatsApp opens
+→ bot conversation starts
+
+Benefits:
+
+* lower friction
+* no signup form
+
+---
+
+### 5. Existing Patient Messages
+
+Returning patients already have clinic WhatsApp number.
+
+Flow:
+Patient messages existing number
+→ automation starts
+
+Use cases:
+
+* rebooking
+* follow-up
+* medicine reminders
+* report sharing
+
+---
+
+### 6. Referral Links
+
+Referral campaigns.
+
+Example:
+Patient receives link from friend/family.
+
+Link:
+
+* website landing page or direct WhatsApp
+
+Flow:
+Referral click
+→ WhatsApp opens
+
+Can include referral code.
+
+---
+
+## Landing Page Structure (if clinic has no website)
+
+You can generate mini website pages.
+
+Sections:
+
+### Header
+
+* Clinic logo
+* Clinic name
+* Specialty
+
+### Doctor Cards
+
+* doctor photo
+* name
+* specialty
+* fees
+* experience
+
+### Clinic Info
+
+* address
+* timings
+* map
+* contact
+
+### Services
+
+* acne treatment
+* skin consultation
+* hair fall treatment
+
+### Reviews
+
+* testimonials
+* ratings
+
+### CTA Buttons
+
+1. Chat on WhatsApp
+2. Book Appointment
+3. Upload Reports
+
+Primary button:
+**Chat on WhatsApp**
+
+---
+
+## WhatsApp Deep Link Flow
+
+When patient clicks CTA:
+
+Link opens:
+WhatsApp chat with prefilled message.
+
+Examples:
+
+Booking:
+"Hi, I want to book an appointment"
+
+Report upload:
+"Hi, I want to upload my reports"
+
+Follow-up:
+"Hi, I want a follow-up consultation"
+
+---
+
+## Tracking and Analytics
+
+Track source of entry.
+
+Fields:
+
+* source
+* campaign
+* clinic_id
+* timestamp
+
+Examples:
+
+* website
+* google
+* qr
+* instagram
+* referral
+
+Benefits:
+Know where bookings come from.
+
+Analytics:
+
+* bookings by source
+* conversion rate
+* lead count
+
+---
+
+## Backend Flow
+
+```text
+Traffic Source
+→ Landing Page / Listing / QR / Ad
+→ WhatsApp CTA Click
+→ WhatsApp Opens
+→ Webhook Triggered
+→ Backend stores source metadata
+→ Bot starts conversation
+```
+
+---
+
+## Required Components
+
+### Frontend
+
+* landing page
+* CTA buttons
+* doctor cards
+* clinic info page
+
+### Marketing assets
+
+* QR code generator
+* referral links
+* ad links
+
+### Backend
+
+* source tracking
+* lead capture
+* WhatsApp deep link builder
+
+---
+
+## Database Tables for Entry Layer
+
+### clinics
+
+* id
+* name
+* whatsapp_number
+* website_url
+
+### entry_links
+
+* id
+* clinic_id
+* source
+* link_url
+* campaign_name
+
+### leads
+
+* id
+* clinic_id
+* source
+* phone
+* timestamp
+
+---
+
+## Build Order for Patient Entry Point
+
+1. Landing page template
+2. Clinic info page
+3. WhatsApp CTA button
+4. QR code generation
+5. Deep link creation
+6. Source tracking
+7. Analytics dashboard
+
+---
+
+## Final Flow Summary
+
+```text
+Patient discovers clinic
+→ clicks CTA or scans QR
+→ opens WhatsApp
+→ enters chatbot flow
+→ books appointment / uploads report / follow-up
+```
+
+This is the first module to launch before bot automation and dashboard logic.
+
+It is your traffic acquisition and patient entry system.
+
+---
+
+# AI WhatsApp Clinic Assistant MVP - Complete Detailed Workflow
+
+## Product Vision
+
+Build a WhatsApp-based AI clinic assistant for small clinics (starting with dermatology clinics in Mumbai) that helps patients book appointments, upload reports, complete symptom intake, receive reminders, and manage follow-ups.
+
+Clinics get a dashboard to manage operations, appointments, doctor schedules, and patient workflows.
+
+---
+
+# Complete System Architecture
+
+```text
+Patient Entry Points
+(Website / Google / QR / Instagram / Referral)
+        ↓
+Chat on WhatsApp
+        ↓
+WhatsApp Business API
+        ↓
+Webhook/API Server
+        ↓
+Backend Business Logic
+        ↓
+PostgreSQL Database
+        ↓
+Clinic Dashboard
+```
+
+---
+
+# Full Workflow
+
+## 1. Patient Entry Layer
+
+Patient enters from:
+
+* Clinic website
+* Google Business listing
+* QR code in clinic
+* Instagram/Facebook page
+* Existing patient message
+* Referral links
+
+CTA:
+**Chat on WhatsApp**
+
+Patient clicks link and opens WhatsApp.
+
+---
+
+## 2. WhatsApp Bot Welcome Flow
+
+Bot message:
+
+* Welcome message
+* Clinic branding
+* Menu options
+
+Menu:
+
+1. Book Appointment
+2. Upload Report
+3. Symptom Check
+4. Follow-up Booking
+5. Prescription Help
+6. Talk to Human
+
+---
+
+## 3. Appointment Booking Flow
+
+Patient chooses booking.
+
+Bot collects:
+
+* Name
+* Phone
+* Age
+* New/Existing patient
+* Doctor preference
+* Preferred date/time
+* Reason for visit
+
+Backend checks available slots.
+
+Slot engine generates available timings.
+
+Patient selects slot.
+
+Backend:
+
+* Creates appointment
+* Marks slot booked
+* Sends confirmation
+
+Confirmation includes:
+
+* Doctor name
+* Clinic address
+* Timing
+* Preparation instructions
+
+---
+
+## 4. Symptom Intake Flow
+
+Patient selects symptom check.
+
+Bot collects:
+
+* Symptoms
+* Duration
+* Severity
+* Existing conditions
+* Allergies
+* Current medications
+
+AI processes symptoms.
+
+Output:
+
+* Routine consultation
+* Urgent consultation
+* Emergency alert
+
+If consultation recommended:
+→ redirect to booking flow
+
+---
+
+## 5. Report Upload Flow
+
+Patient uploads:
+
+* PDF
+* Image
+* Lab report photo
+
+Pipeline:
+
+1. File upload
+2. OCR text extraction
+3. Structured parsing
+4. Abnormal value detection
+5. AI summary generation
+
+Output example:
+
+* Vitamin D low
+* TSH elevated
+* Cholesterol high
+
+System recommends:
+
+* Book doctor consultation
+* Discuss tests with doctor
+
+No direct medication recommendation without doctor review.
+
+---
+
+## 6. Doctor Review Flow
+
+Clinic dashboard shows:
+
+* Uploaded reports
+* AI summary
+* Patient symptoms
+
+Doctor/staff can:
+
+* Approve notes
+* Add prescription
+* Recommend tests
+* Schedule follow-up
+
+After review:
+Patient receives doctor-approved response.
+
+---
+
+## 7. Reminder Automation
+
+Appointment reminders:
+
+24h before:
+
+* Confirm / Reschedule / Cancel
+
+2h before:
+
+* Reminder notification
+
+Medication reminders:
+
+* Dose reminders
+* Refill reminders
+
+Follow-up reminders:
+
+* Revisit prompts
+* Treatment progress checks
+
+---
+
+## 8. Follow-up Automation
+
+Condition-based triggers.
+
+Examples:
+
+* Acne review after 14 days
+* Dental cleaning after 6 months
+* Physio next session after 3 days
+
+Patient gets automated message.
+
+If needed:
+→ follow-up booking link
+
+---
+
+## 9. Human Escalation
+
+If bot cannot resolve:
+
+* Complex query
+* Emergency issue
+* Payment issue
+* Emotional patient
+
+Bot routes conversation to clinic staff.
+
+---
+
+## 10. Clinic Dashboard
+
+### Modules
+
+### Authentication
+
+* Clinic login
+* Role-based access
+
+### Clinic Management
+
+* Clinic profile
+* Address
+* Timings
+* Fees
+
+### Doctor Management
+
+* Add/edit doctors
+* Qualifications
+* Fees
+* Working hours
+* Leave management
+
+### Slot Management
+
+* Slot duration
+* Schedule templates
+* Block slots
+* Availability management
+
+### Appointment Management
+
+* Today appointments
+* Upcoming bookings
+* Cancellations
+* No-shows
+
+### Patient Management
+
+* Patient list
+* History
+* Reports
+* Follow-up status
+
+### Chat Inbox
+
+* Live chats
+* Escalated chats
+* Human takeover
+
+### Report Review Queue
+
+* Uploaded reports
+* AI summaries
+* Review status
+
+### Analytics Dashboard
+
+* Booking conversion
+* No-show rate
+* Follow-up rate
+* Active patients
+
+---
+
+# Database Schema
+
+## Tables
+
+### clinics
+
+* id
+* name
+* address
+* city
+* timings
+* whatsapp_number
+
+### doctors
+
+* id
+* clinic_id
+* name
+* specialty
+* qualification
+* consultation_fee
+* slot_duration
+
+### patients
+
+* id
+* clinic_id
+* name
+* phone
+* age
+* history
+
+### appointments
+
+* id
+* patient_id
+* doctor_id
+* datetime
+* status
+
+### slots
+
+* id
+* doctor_id
+* datetime
+* status
+
+### reports
+
+* id
+* patient_id
+* file_url
+* extracted_text
+* ai_summary
+
+### messages
+
+* id
+* patient_id
+* sender
+* content
+* timestamp
+
+### followups
+
+* id
+* patient_id
+* trigger_date
+* status
+
+---
+
+# Tech Stack
+
+## Frontend
+
+* Next.js / React
+* Tailwind CSS
+
+## Backend
+
+* Node.js + Express or NestJS
+
+## Database
+
+* PostgreSQL
+
+## ORM
+
+* Prisma
+
+## Auth
+
+* Clerk / Supabase Auth
+
+## File Storage
+
+* AWS S3 / Cloudinary
+
+## OCR
+
+* OCR/document parser
+
+## WhatsApp Integration
+
+* Meta WhatsApp Business API
+* Twilio / Gupshup / 360dialog
+
+## Scheduler
+
+* Cron jobs / background workers
+
+## Hosting
+
+* Vercel (frontend)
+* Railway/Render/AWS (backend)
+
+---
+
+# MVP Build Order
+
+## Phase 1
+
+1. Database schema
+2. Clinic onboarding
+3. Doctor management
+4. Slot engine
+5. Appointment booking API
+
+## Phase 2
+
+6. WhatsApp bot integration
+7. Booking flow
+8. Reminder scheduler
+
+## Phase 3
+
+9. Report upload + OCR
+10. AI summary
+11. Dashboard analytics
+
+## Phase 4
+
+12. Follow-up automation
+13. Human escalation
+14. Role management
+
+---
+
+# Business Model
+
+Pricing:
+
+* Starter: ₹2999/month
+* Pro: ₹7999/month
+
+Pricing basis:
+
+* Number of doctors
+* Conversations
+* Appointments
+
+---
+
+# Target Market
+
+Start with:
+
+* Dermatology clinics in Mumbai
+
+Expansion later:
+
+* Dental clinics
+* Physiotherapy
+* IVF clinics
+* Diagnostics centers

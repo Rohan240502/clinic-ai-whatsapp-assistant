@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Clinic {
+  id              String   @id @default(cuid())
+  name            String
+  address         String?
+  city            String?
+  timings         String?
+  whatsapp_number String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  doctors         Doctor[]
+  patients        Patient[]
+}
+
+model Doctor {
+  id               String   @id @default(cuid())
+  clinicId         String
+  name             String
+  specialty        String
+  qualification    String?
+  consultation_fee Float
+  slot_duration    Int      @default(15) // minutes
+  
+  clinic           Clinic   @relation(fields: [clinicId], references: [id])
+  appointments     Appointment[]
+  slots            Slot[]
+}
+
+model Patient {
+  id          String   @id @default(cuid())
+  clinicId    String
+  name        String
+  phone       String
+  age         Int?
+  history     String?
+  
+  clinic      Clinic   @relation(fields: [clinicId], references: [id])
+  appointments Appointment[]
+  reports     Report[]
+  messages    Message[]
+  followups   Followup[]
+}
+
+model Appointment {
+  id         String   @id @default(cuid())
+  patientId  String
+  doctorId   String
+  datetime   DateTime
+  status     String   @default("SCHEDULED") // SCHEDULED, CANCELLED, COMPLETED
+  
+  patient    Patient  @relation(fields: [patientId], references: [id])
+  doctor     Doctor   @relation(fields: [doctorId], references: [id])
+}
+
+model Slot {
+  id         String   @id @default(cuid())
+  doctorId   String
+  datetime   DateTime
+  status     String   @default("AVAILABLE") // AVAILABLE, BOOKED, BLOCKED
+  
+  doctor     Doctor   @relation(fields: [doctorId], references: [id])
+}
+
+model Report {
+  id             String   @id @default(cuid())
+  patientId      String
+  file_url       String
+  extracted_text String?
+  ai_summary     String?
+  createdAt      DateTime @default(now())
+  
+  patient        Patient  @relation(fields: [patientId], references: [id])
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  patientId  String
+  sender     String   // "BOT", "PATIENT", "STAFF"
+  content    String
+  timestamp  DateTime @default(now())
+  
+  patient    Patient  @relation(fields: [patientId], references: [id])
+}
+
+model Followup {
+  id           String   @id @default(cuid())
+  patientId    String
+  trigger_date DateTime
+  status       String   @default("PENDING") // PENDING, SENT, COMPLETED
+  
+  patient      Patient  @relation(fields: [patientId], references: [id])
+}
